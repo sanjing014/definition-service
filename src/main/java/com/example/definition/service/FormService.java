@@ -42,19 +42,16 @@ public class FormService {
 
     private final NamedParameterJdbcTemplate namedJdbcTemplate;
 
-    private final HistoryService historyService;
-
     public FormService(
             ObjectMapper objectMapper
             , S3Client s3Client
             , @Qualifier("yamlMapper") ObjectMapper yamlMapper
-            , NamedParameterJdbcTemplate namedJdbcTemplate, HistoryService historyService
+            , NamedParameterJdbcTemplate namedJdbcTemplate
     ) {
         this.objectMapper = objectMapper;
         this.s3Client = s3Client;
         this.yamlMapper = yamlMapper;
         this.namedJdbcTemplate = namedJdbcTemplate;
-        this.historyService = historyService;
     }
 
 
