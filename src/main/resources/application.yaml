@@ -7,10 +7,6 @@ spring:
   application:
     name: definition-service
 
-  cloud:
-    function:
-      definition: upsertForms;notification
-
   datasource:
     url: jdbc:postgresql://myposgresql.caneg86scf7w.us-east-1.rds.amazonaws.com:5432/form?sslmode=require
     username: myuser
