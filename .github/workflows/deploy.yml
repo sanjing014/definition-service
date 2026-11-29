@@ -1,0 +1,53 @@
+name: Deploy definition-service to AWS Lambda (Zip)
+
+on:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v3
+
+      - name: Set up Java environment
+        uses: actions/setup-java@v3
+        with:
+          java-version: '25'
+          distribution: 'temurin'
+          cache: maven
+
+      - name: Package with Maven
+        run: mvn clean package -DskipTests
+
+      # 1. 配置 AWS 憑證
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v2
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: us-east-1
+
+      # 2. 先把打包好的 Jar 上傳到 S3（建議帶上版本或 run_number 方便留存與回滾）
+      - name: Upload artifact to S3
+        env:
+          S3_BUCKET: ods-lambda-bucket
+          S3_KEY: definition-service/v1.0.${{ github.run_number }}/definition-0.0.1-SNAPSHOT-aws.jar
+        run: |
+          aws s3 cp target/definition-0.0.1-SNAPSHOT-aws.jar "s3://$S3_BUCKET/$S3_KEY"
+
+      # 3. 從 S3 更新 Lambda 函式程式碼並等待完成
+      - name: Update Lambda function code
+        env:
+          FUNCTION_NAME: definition-lambda
+          S3_BUCKET: ods-lambda-bucket
+          S3_KEY: definition-service/v1.0.${{ github.run_number }}/definition-service-0.0.1-SNAPSHOT-aws.jar
+        run: |
+          aws lambda update-function-code \
+            --function-name "$FUNCTION_NAME" \
+            --s3-bucket "$S3_BUCKET" \
+            --s3-key "$S3_KEY"
+
+          aws lambda wait function-updated-v2 \
+            --function-name "$FUNCTION_NAME"          

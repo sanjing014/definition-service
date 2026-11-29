@@ -1,0 +1,28 @@
+server:
+  port: 8083
+  servlet:
+    context-path: /definition-service
+
+spring:
+  application:
+    name: definition-service
+
+  datasource:
+    url: jdbc:postgresql://myposgresql.caneg86scf7w.us-east-1.rds.amazonaws.com:5432/form?sslmode=require
+    username: myuser
+    password: c2FuamluZzAxNCE=
+    hikari:
+      maximum-pool-size: 20       # 连接池最大连接数（默认 10）
+      minimum-idle: 5             # 最小空闲连接数
+      idle-timeout: 300000        # 空闲连接超时时间（5分钟）
+      connection-timeout: 30000   # 获取连接的最大等待时间（30秒）
+
+aws:
+  region: us-east-1 # Change to the region where you created your bucket (e.g., ap-northeast-1)
+  s3:
+    bucket-names:
+      - etb-store # Your actual AWS S3 bucket name
+  #      - ntb-store
+  credentials:
+    access-key: ${AWS_ACCESS_KEY_ID}
+    secret-key: ${AWS_SECRET_ACCESS_KEY}
