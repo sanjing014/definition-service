@@ -35,7 +35,7 @@ jobs:
           S3_BUCKET: ods-lambda-bucket
           S3_KEY: definition-service/v1.0.${{ github.run_number }}/definition-service-0.0.1-SNAPSHOT-aws.jar
         run: |
-          aws s3 cp target/definition-0.0.1-SNAPSHOT-aws.jar "s3://$S3_BUCKET/$S3_KEY"
+          aws s3 cp target/definition-service-0.0.1-SNAPSHOT-aws.jar "s3://$S3_BUCKET/$S3_KEY"
 
       # 3. 從 S3 更新 Lambda 函式程式碼並等待完成
       - name: Update Lambda function code
