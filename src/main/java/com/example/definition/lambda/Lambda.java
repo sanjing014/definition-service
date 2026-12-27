@@ -33,19 +33,12 @@ public class Lambda {
 
     private final ScheduleService scheduleService;
 
-//    @Bean
-//    Consumer<FormPayload> upsertForms() {
-//        return formPayload -> {
-//            var formDTOS = formService.buildFormDTOs(formPayload);
-//            formService.insertOrUpdateForms(formDTOS);
-//        };
-//    }
-
     @Bean
-    Function<String, String> upsertForms() {
-        return s->{
-            IO.println(s);
-            return s.toUpperCase();
+    Consumer<FormPayload> upsertForms() {
+        return formPayload -> {
+            var formDTOS = formService.buildFormDTOs(formPayload);
+            IO.println(formDTOS);
+//            formService.insertOrUpdateForms(formDTOS);
         };
     }
 
