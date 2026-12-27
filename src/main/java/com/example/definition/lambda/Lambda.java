@@ -43,7 +43,11 @@ public class Lambda {
 
     @Bean
     Function<String, String> upsertForms() {
-        return String::toUpperCase;
+        return s->{
+            IO.println(s);
+            s.toUpperCase();
+            return s;
+        };
     }
 
 //    @Bean
