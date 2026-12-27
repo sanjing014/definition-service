@@ -36,8 +36,9 @@ public class Lambda {
     @Bean
     Consumer<FormPayload> upsertForms() {
         return formPayload -> {
+            IO.println(formPayload);
             var formDTOS = formService.buildFormDTOs(formPayload);
-            IO.println(formDTOS);
+
 //            formService.insertOrUpdateForms(formDTOS);
         };
     }
