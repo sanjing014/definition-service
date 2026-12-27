@@ -45,8 +45,7 @@ public class Lambda {
     Function<String, String> upsertForms() {
         return s->{
             IO.println(s);
-            s.toUpperCase();
-            return s;
+            return s.toUpperCase();
         };
     }
 
